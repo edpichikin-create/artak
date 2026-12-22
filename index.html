@@ -53,7 +53,7 @@ header .in{display:flex;align-items:center;gap:20px;height:68px}
 .wave{display:block;position:absolute;left:0;bottom:0;width:100%;height:110px;pointer-events:none;overflow:hidden}
 .wave[data-k=thin]{position:relative;height:44px;margin-top:22px}
 .wave[data-k=edge]{height:100px;bottom:-1px}
-.nums{background:var(--mag);color:#fff;padding-bottom:150px;--mk:#7d1244}.nums .in{display:grid;gap:36px}.nums .src{color:#fff}
+.nums{background:var(--mag);color:#fff;padding-bottom:150px;--mk:#fcd83c}.nums .in{display:grid;gap:36px}.nums .src{color:#fff}
 .big strong{font-size:clamp(68px,17vw,250px);letter-spacing:-.05em}.big p{font-size:clamp(22px,3vw,34px);font-weight:600;line-height:1.25;margin-top:10px}
 .nums ul{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}.nums li strong{font-size:clamp(42px,5.4vw,68px)}.nums li p{margin-top:6px;line-height:1.35;max-width:17em}
 .two{display:grid;gap:36px}.two>div>h2{margin-bottom:28px}.two.top{margin-top:32px}
@@ -83,6 +83,64 @@ figure img{width:100%;border-radius:14px}figcaption{margin-top:10px}
 .wave[data-k=edge]{height:100%;width:170px;bottom:0;left:-1px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.wave,.menu,.lang,.copy,.gb{display:none}}
+/* ===== рух: усе нижче вмикається класом .anim, без нього сторінка статична й повна ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nums mark{color:var(--navy);background-size:100% 1.24em;background-position:0 50%;padding:0 .24em;margin:0 -.06em;border-radius:6px}.nums mark.pre{background-size:0 1.24em}
+#bar{position:absolute;left:0;right:0;bottom:-4px;height:4px;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--pink) 50%,var(--yel))}
+.w{display:inline-block}
+.fr{overflow:hidden;border-radius:14px}.fr img{border-radius:0!important}
+/* сцена: 786 крапок складаються у щит */
+.nums{padding-top:0}
+.stage{position:relative;height:calc(100vh - 68px);height:calc(100svh - 68px);overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage .big{position:absolute;left:max(5vw,18px);right:max(5vw,18px);top:clamp(20px,5vh,48px);pointer-events:none}
+.stage .big strong{font-size:min(19vw,17vh)}
+.stage .big mark{display:inline-block;white-space:nowrap}
+.key{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:16px}.big p.key{font-size:17px;font-weight:500}.key i{width:14px;height:14px;border-radius:50%;background:var(--yel);flex:none}
+@media(min-aspect-ratio:1/1){.stage .big{top:50%;transform:translateY(-50%);right:52%;left:max(5vw,calc((100vw - 1240px)/2 + 5vw))}.stage .big strong{font-size:min(9.4vw,150px)}.stage .big p{font-size:clamp(18px,2.4vw,34px)}.stage .big p.key{font-size:clamp(15px,1.4vw,18px)}}
+.anim .pin{height:270vh}.anim .pin>.stage{position:sticky;top:68px}
+/* дорога */
+.route{display:grid;gap:36px;margin-top:32px}
+.steps{position:relative;display:block;margin:0;padding-left:96px}.steps li{padding:26px 0;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}.steps h3{font-size:clamp(22px,2.6vw,30px)}.steps li p{font-size:18px;max-width:26em}
+.road{position:absolute;left:0;top:0;width:76px;height:100%;overflow:visible}
+.road .r0{stroke:var(--ink);stroke-width:26;opacity:.13}.road .r1{stroke:var(--hot);stroke-width:26}.road .r2{stroke:#fff;stroke-width:2.5;stroke-dasharray:11 13;opacity:.9}.road>path{fill:none;stroke-linecap:round}
+.anim .steps li:not(.on){opacity:.38;transform:translateX(18px)}
+/* нічне фото на весь екран */
+.night{padding:0;background:var(--navy);color:#fff}
+.nst{position:relative;height:calc(100vh - 68px);height:calc(100svh - 68px);overflow:hidden}
+.nst figure,.nst img{width:100%;height:100%;border-radius:0}.nst img{object-fit:cover;object-position:50% 50%}
+.nst figure::after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(#16264a00,#16264ae6 78%)}
+.nst .cap{position:absolute;left:max(5vw,18px,calc((100vw - 1240px)/2 + 5vw));right:max(5vw,18px);bottom:clamp(90px,16vh,150px);font-size:clamp(36px,8vw,104px);line-height:1;font-weight:900;letter-spacing:-.03em}.nst .cap small{display:block;font-size:clamp(17px,2vw,24px);font-weight:500;letter-spacing:0;margin-top:12px}
+@media(max-height:500px){.nst .cap{font-size:34px;bottom:64px}}
+.anim .night{height:230vh}.anim .nst{position:sticky;top:68px}
+/* будинок: 53 вікна і двері */
+.house{width:min(100%,330px);margin-top:26px}.house::before{content:'';display:block;height:62px;background:var(--hot);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.house div{background:var(--navy);padding:16px 18px 0;display:grid;grid-template-columns:repeat(9,1fr);gap:8px 9px;border:1px solid var(--rule);border-top:0}
+.house i{aspect-ratio:4/5;border-radius:3px;background:var(--yel);transition:background .5s,box-shadow .5s;box-shadow:0 0 12px #fcd83c80}.house i.off{background:#33456f;box-shadow:none}.house b{background:var(--pink);border-radius:4px 4px 0 0;margin-top:-4px}
+/* стрічки */
+.rib{overflow:hidden;padding:46px 0;position:relative;background:linear-gradient(var(--tint) 50%,var(--navy) 50%)}
+.rib p{white-space:nowrap;width:max-content;font-weight:900;font-size:clamp(24px,4vw,50px);line-height:1;letter-spacing:-.01em;padding:.42em 0;will-change:transform}
+.rib div{transform:rotate(-2deg);margin:0 -3vw;background:var(--yel);color:var(--navy)}.rib div+div{background:var(--mag);color:#fff}.rib div+div s{background:var(--yel)}.rib s{text-decoration:none;display:inline-block;width:.42em;height:.42em;border-radius:50%;margin:0 .5em .12em;background:var(--mag)}
+.hist li{border-left-color:transparent}.hist{position:relative}.hist::before{content:'';position:absolute;left:0;top:8px;bottom:30px;width:3px;background:var(--pink);transform-origin:50% 0;transform:scaleY(var(--hp,1))}
+.mo{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #5b6c98;background:none;font-size:15px}
+/* появи */
+.anim .rv{--e:cubic-bezier(.16,.9,.24,1)}
+.anim h1.rv .w,.anim h2.rv .w{transition:opacity .6s calc(var(--i)*70ms),transform .95s calc(var(--i)*70ms) var(--e)}
+.anim h1.rv:not(.go) .w,.anim h2.rv:not(.go) .w{opacity:0;transform:translateY(.75em) rotate(7deg)}
+.anim .fr.rv{transition:clip-path 1.15s var(--e);clip-path:inset(0 0 0 0 round 14px)}.anim .fr.rv:not(.go){clip-path:inset(100% 0 0 0 round 14px)}.anim .fr.rv.l:not(.go){clip-path:inset(0 100% 0 0 round 14px)}.anim .fr.rv.r:not(.go){clip-path:inset(0 0 0 100% round 14px)}
+.anim .fr img{transform:translate3d(0,var(--py,0),0) scale(1.14)}
+.anim .it.rv{transition:opacity .6s calc(var(--i)*85ms),transform .9s calc(var(--i)*85ms) var(--e)}
+.anim .it.rv:not(.go){opacity:0;transform:translateX(56px)}.anim .hist .it.rv:not(.go){transform:translateX(-40px)}
+.anim .serv .it.rv:not(.go),.anim .logos .it.rv:not(.go){transform:perspective(700px) rotateX(-70deg) translateY(50px) scale(.8)}
+.anim .nums .it.rv:not(.go){transform:translateY(70px) scale(.85)}
+.anim .it.rv.go.tl{transition:transform .18s;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.04)}
+.anim .hist li.rv::before{transition:transform .6s calc(var(--i)*85ms + .25s) cubic-bezier(.3,2.2,.5,1)}.anim .hist li.rv:not(.go)::before{transform:scale(0)}
+.anim .hero .txt>*:not(h1){animation:up .9s .5s both cubic-bezier(.16,.9,.24,1)}.anim .hero .txt>.act{animation-delay:.68s}.anim .hero .txt>.free{animation-delay:.84s}
+@keyframes up{from{opacity:0;transform:translateY(34px)}}
+.shot{overflow:hidden}.anim .shot img{animation:zoom 7s both cubic-bezier(.2,.7,.2,1)}@keyframes zoom{from{transform:scale(1.22)}to{transform:scale(1.04)}}
+.anim .gal{perspective:1100px}.anim .gal figure{transform-origin:50% 50%}
+@media(min-width:900px){.cap53{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:36px;align-self:start}.cap53 .house{grid-area:1/2/4/3;margin-top:0;width:min(100%,290px)}.cap53 p{max-width:11em}.route{grid-template-columns:1fr 1fr;gap:64px;align-items:start}.route figure{position:sticky;top:104px}.steps li{padding:44px 0}}
+@media print{.anim .rv,.anim .rv .w,.anim .steps li{opacity:1!important;transform:none!important;clip-path:none!important}.anim .pin,.anim .night{height:auto}.rib{display:none}}
 </style></head><body>
 
 <a class="skip" href="#main"><span lang="uk">До змісту</span><span lang="en">Skip to content</span></a>
@@ -91,7 +149,7 @@ figure img{width:100%;border-radius:14px}figcaption{margin-top:10px}
 <nav class="wide" aria-label="Menu"><a href="#evacuation"><span lang="uk">Евакуація</span><span lang="en">Evacuation</span></a><a href="#shelter"><span lang="uk">Шелтер</span><span lang="en">Shelter</span></a><a href="#stories"><span lang="uk">Історії</span><span lang="en">Stories</span></a><a href="#partners"><span lang="uk">Партнери</span><span lang="en">Partners</span></a><a href="#about"><span lang="uk">Про нас</span><span lang="en">About</span></a></nav>
 <div class="lang" role="group" aria-label="Мова / Language"><button type="button" id="l-uk" aria-pressed="true">УКР</button><button type="button" id="l-en" aria-pressed="false">ENG</button></div>
 <details class="menu" id="menu"><summary aria-label="Меню / Menu"><i></i></summary><nav><a href="#evacuation"><span lang="uk">Евакуація</span><span lang="en">Evacuation</span></a><a href="#shelter"><span lang="uk">Шелтер</span><span lang="en">Shelter</span></a><a href="#stories"><span lang="uk">Історії</span><span lang="en">Stories</span></a><a href="#partners"><span lang="uk">Партнери</span><span lang="en">Partners</span></a><a href="#about"><span lang="uk">Про нас</span><span lang="en">About</span></a><a href="#contact"><span lang="uk">Контакти</span><span lang="en">Contacts</span></a></nav></details>
-</div></header>
+</div><i id="bar"></i></header>
 <main id="main">
 <section class="hero" id="top">
 <div class="txt"><h1><span lang="uk">Вивозимо в безпеку <mark>тих, хто не виїде сам</mark></span><span lang="en">We bring to safety <mark>those who cannot leave on their own</mark></span></h1>
@@ -100,8 +158,9 @@ figure img{width:100%;border-radius:14px}figcaption{margin-top:10px}
 <p class="free"><span lang="uk">Евакуація <mark>безкоштовна</mark> для людей. Лінія працює в межах України.</span><span lang="en">Evacuation is <mark>free of charge</mark>. The hotline works within Ukraine.</span></p></div>
 <div class="shot"><img src="img/hero-640.webp" srcset="img/hero-640.webp 640w, img/hero-1100.webp 1100w, img/hero-1600.webp 1600w" sizes="(min-width:900px) 54vw, 100vw" width="1600" height="1429" alt="Чоловік тримає за руку літнього мешканця шелтеру, вони сидять на ліжках біля вікна" fetchpriority=high><svg class="wave" data-k="edge" aria-hidden="true"></svg></div>
 </section>
-<section class="nums"><div class="in">
-<div class="big"><strong>78 600+</strong><p><span lang="uk">людей <mark>евакуйовано з 2022 року</mark></span><span lang="en">people <mark>evacuated since 2022</mark></span></p></div>
+<section class="nums"><div class="pin"><div class="stage"><canvas id="dots" aria-hidden="true"></canvas>
+<div class="big"><strong><span class="sr">78 600+</span><span id="cnt" aria-hidden="true">78 600+</span></strong><p><span lang="uk">людей <mark>евакуйовано з 2022 року</mark></span><span lang="en">people <mark>evacuated since 2022</mark></span></p><p class="key"><i></i><span lang="uk">Кожна крапка: 100 людей</span><span lang="en">Each dot: 100 people</span></p></div></div></div>
+<div class="in">
 <ul><li><strong>~91 500</strong><p><span lang="uk">отримали гуманітарну допомогу</span><span lang="en">received humanitarian aid</span></p></li><li><strong>5 380+</strong><p><span lang="uk">супроводів до лікарень і держустанов</span><span lang="en">escorted trips to hospitals and public services</span></p></li><li><strong>40</strong><p><span lang="uk">осіб у команді</span><span lang="en">people on the team</span></p></li></ul>
 <p class="src"><span lang="uk">Дані фонду, ar-tak.org</span><span lang="en">Foundation data, ar-tak.org</span></p></div><svg class="wave" data-k="big" aria-hidden="true"></svg></section>
 <section><div class="in two">
@@ -110,30 +169,31 @@ figure img{width:100%;border-radius:14px}figcaption{margin-top:10px}
 <li><strong>1 500</strong><p><span lang="uk">мешканців трьох громад Запорізького району мають виїхати</span><span lang="en">residents of three communities in Zaporizhzhia district are to be evacuated</span></p></li>
 <li><strong>13 000+</strong><p><span lang="uk">евакуйованих прийняв у 2026 році один транзитний центр у Запоріжжі</span><span lang="en">evacuees supported by one transit centre in Zaporizhzhia in 2026</span></p></li></ul>
 <p class="src"><span lang="uk">Джерела: Запорізька ОВА, Укрінформ, грудень 2026; УКГС ООН (OCHA), 14.12.2026</span><span lang="en">Sources: Zaporizhzhia Regional Military Administration, Ukrinform, December 2026; UN OCHA, 14 Dec 2026</span></p></div>
-<figure><img src="img/queue-640.webp" srcset="img/queue-640.webp 640w, img/queue-1100.webp 1100w, img/queue-1600.webp 1600w" sizes="(min-width:900px) 46vw, 92vw" width="1600" height="663" alt="Люди з речами чекають на посадку в автобуси" loading=lazy decoding=async><figcaption><span lang="uk">Посадка в автобуси, Запоріжжя, серпень 2022</span><span lang="en">Boarding buses, Zaporizhzhia, August 2022</span></figcaption></figure>
+<figure><div class="fr"><img src="img/queue-640.webp" srcset="img/queue-640.webp 640w, img/queue-1100.webp 1100w, img/queue-1600.webp 1600w" sizes="(min-width:900px) 46vw, 92vw" width="1600" height="663" alt="Люди з речами чекають на посадку в автобуси" loading=lazy decoding=async></div><figcaption><span lang="uk">Посадка в автобуси, Запоріжжя, серпень 2022</span><span lang="en">Boarding buses, Zaporizhzhia, August 2022</span></figcaption></figure>
 </div></section>
 <section class="tint" id="evacuation"><div class="in">
 <h2><span lang="uk">Від дзвінка до безпечного місця</span><span lang="en">From a call to a safe place</span></h2><svg class="wave" data-k="thin" aria-hidden="true"></svg>
-<ol class="steps"><li><h3><span lang="uk">Заявка</span><span lang="en">Request</span></h3><p><span lang="uk">Дзвінок на гарячу лінію або повідомлення в Telegram.</span><span lang="en">A call to the hotline or a Telegram message.</span></p></li><li><h3><span lang="uk">Виїзд</span><span lang="en">Departure</span></h3><p><span lang="uk">Забираємо з прифронтових міст і сіл, допомагаємо зібратися й сісти в авто.</span><span lang="en">We pick people up in front-line towns and villages and help them pack and board.</span></p></li><li><h3><span lang="uk">Прихисток</span><span lang="en">Shelter</span></h3><p><span lang="uk">Тимчасове житло у шелтері «Без меж» у Запоріжжі.</span><span lang="en">A temporary stay at our “Without Limits” shelter in Zaporizhzhia.</span></p></li><li><h3><span lang="uk">Далі в безпеку</span><span lang="en">Onward to safety</span></h3><p><span lang="uk">Дорога до безпечних місць в Україні та Європі.</span><span lang="en">Travel to safe places in Ukraine and Europe.</span></p></li></ol>
-<div class="duo"><figure><img src="img/van-640.webp" srcset="img/van-640.webp 640w, img/van-1100.webp 1100w" sizes="(min-width:900px) 46vw, 92vw" width="1100" height="825" alt="Волонтер допомагає людині сісти в евакуаційному автомобілі" loading=lazy decoding=async><figcaption><span lang="uk">Посадка в автомобіль, травень 2023</span><span lang="en">Boarding a vehicle, May 2023</span></figcaption></figure><figure><img src="img/night-640.webp" srcset="img/night-640.webp 640w, img/night-1100.webp 1100w" sizes="(min-width:900px) 46vw, 92vw" width="1100" height="720" alt="Команда фонду біля евакуаційних автомобілів уночі" loading=lazy decoding=async><figcaption><span lang="uk">Нічна евакуація, квітень 2024</span><span lang="en">Night evacuation, April 2024</span></figcaption></figure></div>
+<div class="route"><figure><div class="fr"><img src="img/van-640.webp" srcset="img/van-640.webp 640w, img/van-1100.webp 1100w" sizes="(min-width:900px) 46vw, 92vw" width="1100" height="825" alt="Волонтер допомагає людині сісти в евакуаційному автомобілі" loading=lazy decoding=async></div><figcaption><span lang="uk">Посадка в автомобіль, травень 2023</span><span lang="en">Boarding a vehicle, May 2023</span></figcaption></figure>
+<ol class="steps"><svg class="road" id="road" aria-hidden="true"><path class="r0"/><path class="r1"/><path class="r2"/><g id="vanicon"><rect x="-15" y="-28" width="30" height="56" rx="8" fill="#fff" stroke="#16264a" stroke-width="2.5"/><path d="M-10 12H10L8 20H-8Z" style="fill:#3c6cb4"/><rect x="-10" y="-22" width="20" height="28" rx="3" fill="#fcd83c"/><circle cx="-10" cy="26" r="2.6" fill="#fcd83c"/><circle cx="10" cy="26" r="2.6" fill="#fcd83c"/></g></svg><li><h3><span lang="uk">Заявка</span><span lang="en">Request</span></h3><p><span lang="uk">Дзвінок на гарячу лінію або повідомлення в Telegram.</span><span lang="en">A call to the hotline or a Telegram message.</span></p></li><li><h3><span lang="uk">Виїзд</span><span lang="en">Departure</span></h3><p><span lang="uk">Забираємо з прифронтових міст і сіл, допомагаємо зібратися й сісти в авто.</span><span lang="en">We pick people up in front-line towns and villages and help them pack and board.</span></p></li><li><h3><span lang="uk">Прихисток</span><span lang="en">Shelter</span></h3><p><span lang="uk">Тимчасове житло у шелтері «Без меж» у Запоріжжі.</span><span lang="en">A temporary stay at our “Without Limits” shelter in Zaporizhzhia.</span></p></li><li><h3><span lang="uk">Далі в безпеку</span><span lang="en">Onward to safety</span></h3><p><span lang="uk">Дорога до безпечних місць в Україні та Європі.</span><span lang="en">Travel to safe places in Ukraine and Europe.</span></p></li></ol></div>
 </div></section>
+<section class="night"><div class="nst"><figure><img src="img/team-900.webp" srcset="img/team-900.webp 900w, img/team-1400.webp 1400w" sizes="max(100vw,150vh)" width="1400" height="933" alt="Двоє чоловіків біля евакуаційного автомобіля АРТАК уночі" loading=lazy decoding=async></figure><p class="cap"><span lang="uk">Нічна евакуація</span><span lang="en">Night evacuation</span><small><span lang="uk">Квітень 2024</span><span lang="en">April 2024</span></small></p><svg class="wave" data-k="big" aria-hidden="true"></svg></div></section>
 <section><div class="in two flip">
-<figure><img src="img/walk-640.webp" srcset="img/walk-640.webp 640w, img/walk-1000.webp 1000w" sizes="(min-width:900px) 40vw, 92vw" width="1000" height="1250" alt="Волонтер фонду везе літню жінку на кріслі колісному" loading=lazy decoding=async><figcaption><span lang="uk">Супровід, липень 2024</span><span lang="en">On the way, July 2024</span></figcaption></figure>
+<figure><div class="fr"><img src="img/walk-640.webp" srcset="img/walk-640.webp 640w, img/walk-1000.webp 1000w" sizes="(min-width:900px) 40vw, 92vw" width="1000" height="1250" alt="Волонтер фонду везе літню жінку на кріслі колісному" loading=lazy decoding=async></div><figcaption><span lang="uk">Супровід, липень 2024</span><span lang="en">On the way, July 2024</span></figcaption></figure>
 <div><h2><span lang="uk">Насамперед ті, кому <mark>найважче виїхати</mark></span><span lang="en">First, those who find it <mark>hardest to leave</mark></span></h2><ul class="list"><li><h3><span lang="uk">Маломобільні люди</span><span lang="en">People with limited mobility</span></h3><p><span lang="uk">зокрема лежачі, з повним циклом допомоги</span><span lang="en">including bedridden people, with full-cycle support</span></p></li><li><h3><span lang="uk">Люди з інвалідністю</span><span lang="en">People with disabilities</span></h3><p><span lang="uk">супровід на кожному етапі виїзду</span><span lang="en">support at every stage of the journey</span></p></li><li><h3><span lang="uk">Літні люди</span><span lang="en">Older people</span></h3><p><span lang="uk">пріоритет під час евакуації</span><span lang="en">priority during evacuation</span></p></li><li><h3><span lang="uk">Родини з дітьми</span><span lang="en">Families with children</span></h3><p><span lang="uk">пріоритет для жінок із дітьми</span><span lang="en">priority for women with children</span></p></li></ul></div>
 </div></section>
 <section class="deep"><div class="in two">
 <div><h2><span lang="uk">Після удару <mark>працюємо на місці</mark></span><span lang="en">After an attack, <mark>we work on site</mark></span></h2><ul class="list"><li><h3><span lang="uk">Домедична допомога</span><span lang="en">First aid</span></h3><p><span lang="uk">постраждалим одразу на місці</span><span lang="en">for the injured, on the spot</span></p></li><li><h3><span lang="uk">Оцінка потреб</span><span lang="en">Needs assessment</span></h3><p><span lang="uk">з’ясовуємо, що потрібно людям зараз</span><span lang="en">finding out what people need right now</span></p></li><li><h3><span lang="uk">Евакуація та розселення</span><span lang="en">Evacuation and housing</span></h3><p><span lang="uk">координуємо виїзд і тимчасове житло</span><span lang="en">coordinating departure and temporary housing</span></p></li></ul>
 <p class="src"><span lang="uk">Фонд входить до міської дорожньої карти евакуації після обстрілів.</span><span lang="en">The foundation is part of the city’s post-attack evacuation plan.</span></p></div>
-<figure><img src="img/seat-640.webp" srcset="img/seat-640.webp 640w, img/seat-1100.webp 1100w" sizes="(min-width:900px) 46vw, 92vw" width="1100" height="860" alt="Волонтер допомагає людині пересісти з крісла колісного в автомобіль" loading=lazy decoding=async><figcaption><span lang="uk">Волонтери фонду, травень 2023</span><span lang="en">Our volunteers, May 2023</span></figcaption></figure>
+<figure><div class="fr"><img src="img/seat-640.webp" srcset="img/seat-640.webp 640w, img/seat-1100.webp 1100w" sizes="(min-width:900px) 46vw, 92vw" width="1100" height="860" alt="Волонтер допомагає людині пересісти з крісла колісного в автомобіль" loading=lazy decoding=async></div><figcaption><span lang="uk">Волонтери фонду, травень 2023</span><span lang="en">Our volunteers, May 2023</span></figcaption></figure>
 </div><svg class="wave" data-k="big" aria-hidden="true"></svg></section>
 <section id="shelter"><div class="in">
 <h2><span lang="uk">Шелтер «Без меж»: <mark>відкритий 24/7</mark></span><span lang="en">“Without Limits” shelter: <mark>open 24/7</mark></span></h2>
-<div class="two top"><div class="cap53"><strong>53</strong><p><span lang="uk">місця після оновлення у 2025 році</span><span lang="en">places after the 2025 renovation</span></p><p class="src"><span lang="uk">УНН, жовтень 2025</span><span lang="en">UNN, October 2025</span></p></div>
+<div class="two top"><div class="cap53"><strong>53</strong><p><span lang="uk">місця після оновлення у 2025 році</span><span lang="en">places after the 2025 renovation</span></p><p class="src"><span lang="uk">УНН, жовтень 2025</span><span lang="en">UNN, October 2025</span></p><div class="house" aria-hidden="true"><div id="house"></div></div></div>
 <ul class="serv"><li><span lang="uk">Проживання</span><span lang="en">Accommodation</span></li><li><span lang="uk">Триразове безкоштовне харчування</span><span lang="en">Three free meals a day</span></li><li><span lang="uk">Соціальна підтримка</span><span lang="en">Social support</span></li><li><span lang="uk">Медична підтримка</span><span lang="en">Medical support</span></li><li><span lang="uk">Психологічна підтримка</span><span lang="en">Psychological support</span></li><li><span lang="uk">Пандуси, поручні, безбар’єрний простір</span><span lang="en">Ramps, handrails, step-free space</span></li></ul></div>
 <div class="gal" id="gal" tabindex="0" role="region" aria-label="Фото шелтеру / Shelter photos">
-<figure><img src="img/domino-640.webp" srcset="img/domino-640.webp 640w, img/domino-1100.webp 1100w" sizes="(min-width:900px) 40vw, 84vw" width="1100" height="825" alt="Мешканці шелтеру грають у доміно за столом" loading=lazy decoding=async><figcaption><span lang="uk">Дозвілля мешканців, травень 2024</span><span lang="en">Residents at leisure, May 2024</span></figcaption></figure>
-<figure><img src="img/room-640.webp" srcset="img/room-640.webp 640w, img/room-1100.webp 1100w" sizes="(min-width:900px) 40vw, 84vw" width="1100" height="825" alt="Люди за спільним столом у світлій кімнаті, на передньому плані чоловік на кріслі колісному" loading=lazy decoding=async><figcaption><span lang="uk">Спільна кімната, квітень 2024</span><span lang="en">The common room, April 2024</span></figcaption></figure>
-<figure><img src="img/boxes-640.webp" srcset="img/boxes-640.webp 640w, img/boxes-1100.webp 1100w" sizes="(min-width:900px) 40vw, 84vw" width="1100" height="825" alt="Дівчина несе картонну коробку, поруч складено інші коробки" loading=lazy decoding=async><figcaption><span lang="uk">Коробки з допомогою, квітень 2024</span><span lang="en">Aid boxes, April 2024</span></figcaption></figure>
+<figure><div class="fr"><img src="img/domino-640.webp" srcset="img/domino-640.webp 640w, img/domino-1100.webp 1100w" sizes="(min-width:900px) 40vw, 84vw" width="1100" height="825" alt="Мешканці шелтеру грають у доміно за столом" loading=lazy decoding=async></div><figcaption><span lang="uk">Дозвілля мешканців, травень 2024</span><span lang="en">Residents at leisure, May 2024</span></figcaption></figure>
+<figure><div class="fr"><img src="img/room-640.webp" srcset="img/room-640.webp 640w, img/room-1100.webp 1100w" sizes="(min-width:900px) 40vw, 84vw" width="1100" height="825" alt="Люди за спільним столом у світлій кімнаті, на передньому плані чоловік на кріслі колісному" loading=lazy decoding=async></div><figcaption><span lang="uk">Спільна кімната, квітень 2024</span><span lang="en">The common room, April 2024</span></figcaption></figure>
+<figure><div class="fr"><img src="img/boxes-640.webp" srcset="img/boxes-640.webp 640w, img/boxes-1100.webp 1100w" sizes="(min-width:900px) 40vw, 84vw" width="1100" height="825" alt="Дівчина несе картонну коробку, поруч складено інші коробки" loading=lazy decoding=async></div><figcaption><span lang="uk">Коробки з допомогою, квітень 2024</span><span lang="en">Aid boxes, April 2024</span></figcaption></figure>
 </div><div class="gb"><button type="button" id="g-prev"><span lang="uk">Назад</span><span lang="en">Previous</span></button><button type="button" id="g-next"><span lang="uk">Далі</span><span lang="en">Next</span></button></div>
 </div></section>
 <section class="tint" id="stories"><div class="in">
@@ -149,20 +209,20 @@ figure img{width:100%;border-radius:14px}figcaption{margin-top:10px}
 <section class="tint" id="about"><div class="in">
 <h2><span lang="uk">Наша мета: дарувати людям <mark>надію на майбутнє</mark></span><span lang="en">Our goal: to give people <mark>hope for the future</mark></span></h2>
 <div class="two top"><ol class="hist"><li><b><span lang="uk">Березень 2022</span><span lang="en">March 2022</span></b><p><span lang="uk">«Центр допомоги врятованим» разом із міською радою Запоріжжя</span><span lang="en">An aid centre for evacuees, set up with the Zaporizhzhia City Council</span></p></li><li><b><span lang="uk">Вересень 2022</span><span lang="en">September 2022</span></b><p><span lang="uk">Офіційна реєстрація фонду</span><span lang="en">The foundation is officially registered</span></p></li><li><b><span lang="uk">Березень 2024</span><span lang="en">March 2024</span></b><p><span lang="uk">Відкриття шелтеру «Без меж»</span><span lang="en">The “Without Limits” shelter opens</span></p></li><li><b><span lang="uk">Квітень 2025</span><span lang="en">April 2025</span></b><p><span lang="uk">Засновників нагороджено медалями «За особистий внесок у розвиток міста Запоріжжя»</span><span lang="en">The founders receive city medals for their contribution to Zaporizhzhia</span></p></li><li><b><span lang="uk">Жовтень 2025</span><span lang="en">October 2025</span></b><p><span lang="uk">Відкрито оновлений шелтер</span><span lang="en">The renovated shelter opens</span></p></li></ol>
-<div class="award"><img src="img/medal-640.webp" srcset="img/medal-640.webp 640w, img/medal-1100.webp 1100w" sizes="(min-width:900px) 46vw, 92vw" width="1100" height="733" alt="Чоловік із медаллю та жінка на сцені, позаду логотип АРТАК на тлі прапора України" loading=lazy decoding=async><img src="img/award-640.webp" srcset="img/award-640.webp 640w, img/award-1100.webp 1100w" sizes="(min-width:900px) 46vw, 92vw" width="1100" height="733" alt="Дві жінки на сцені, одна тримає медаль, позаду логотип АРТАК" loading=lazy decoding=async>
+<div class="award"><div class="fr"><img src="img/medal-640.webp" srcset="img/medal-640.webp 640w, img/medal-1100.webp 1100w" sizes="(min-width:900px) 46vw, 92vw" width="1100" height="733" alt="Чоловік із медаллю та жінка на сцені, позаду логотип АРТАК на тлі прапора України" loading=lazy decoding=async></div><div class="fr"><img src="img/award-640.webp" srcset="img/award-640.webp 640w, img/award-1100.webp 1100w" sizes="(min-width:900px) 46vw, 92vw" width="1100" height="733" alt="Дві жінки на сцені, одна тримає медаль, позаду логотип АРТАК" loading=lazy decoding=async></div>
 <p class="src"><span lang="uk">Третя річниця фонду, квітень 2025. Фото: Запорізька міська рада,</span><span lang="en">The foundation’s third anniversary, April 2025. Photo: Zaporizhzhia City Council,</span> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></div></div>
 </div></section>
+<div class="rib" aria-hidden="true"><div><p>Разом до мрії<s></s>Together We Reach the Dreams<s></s>Разом до мрії<s></s>Together We Reach the Dreams<s></s>Разом до мрії<s></s>Together We Reach the Dreams<s></s>Разом до мрії<s></s>Together We Reach the Dreams<s></s>Разом до мрії<s></s>Together We Reach the Dreams<s></s></p></div><div><p>Together We Reach the Dreams<s></s>Разом до мрії<s></s>Together We Reach the Dreams<s></s>Разом до мрії<s></s>Together We Reach the Dreams<s></s>Разом до мрії<s></s>Together We Reach the Dreams<s></s>Разом до мрії<s></s>Together We Reach the Dreams<s></s>Разом до мрії<s></s></p></div></div>
 <section class="deep end" id="contact"><div class="in">
 <h2><span lang="uk">Станьте партнером <mark>безпечної дороги</mark></span><span lang="en">Partner with us on <mark>the road to safety</mark></span></h2>
 <div class="two top"><div><h3><span lang="uk">Що можна підтримати</span><span lang="en">What you can support</span></h3><ul class="list"><li><h4><span lang="uk">Евакуація</span><span lang="en">Evacuation</span></h4><p><span lang="uk">спеціальний транспорт, пальне, ремонт</span><span lang="en">adapted vehicles, fuel, repairs</span></p></li><li><h4><span lang="uk">Шелтер «Без меж»</span><span lang="en">“Without Limits” shelter</span></h4><p><span lang="uk">харчування, догляд, робота фахівців</span><span lang="en">meals, care, specialist staff</span></p></li><li><h4><span lang="uk">Швидке реагування</span><span lang="en">Rapid response</span></h4><p><span lang="uk">спорядження та засоби домедичної допомоги</span><span lang="en">equipment and first-aid supplies</span></p></li></ul></div>
 <div class="reach"><div><small><span lang="uk">Партнерам і донорам</span><span lang="en">Partners and donors</span></small><a class="mail" href="mailto:office@ar-tak.org">office@ar-tak.org</a><button type="button" class="copy" id="c-mail" data-c="office@ar-tak.org"><span lang="uk">Копіювати</span><span lang="en">Copy</span></button></div>
-<div><small><span lang="uk">Телефон</span><span lang="en">Phone</span></small><a href="tel:+380507520296">+380 50 752 02 96</a><button type="button" class="copy" id="c-tel" data-c="+380507520296"><span lang="uk">Копіювати</span><span lang="en">Copy</span></button></div>
 <div><small><span lang="uk">Гаряча лінія, в межах України</span><span lang="en">Hotline, within Ukraine</span></small><a href="tel:0800335037">0 800 335 037</a><button type="button" class="copy" id="c-hot" data-c="0800335037"><span lang="uk">Копіювати</span><span lang="en">Copy</span></button></div>
 <div><small><span lang="uk">Адреса</span><span lang="en">Address</span></small><span><span lang="uk">вул. Поштова, 55, Запоріжжя</span><span lang="en">55 Poshtova St, Zaporizhzhia, Ukraine</span></span></div></div></div>
 </div><svg class="wave" data-k="big" aria-hidden="true"></svg></section>
 </main>
 <footer class="foot"><div class="in"><p><span lang="uk">Благодійна організація «Благодійний фонд «АРТАК Разом до мрії»</span><span lang="en">ARTAK Together We Reach the Dreams, charitable foundation</span><br><span lang="uk">ЄДРПОУ</span><span lang="en">Registration code</span> 44756830</p>
-<p><a href="https://ar-tak.org">ar-tak.org</a> · Facebook, Instagram, Telegram: artakzp</p></div></footer>
+<p><a href="https://ar-tak.org">ar-tak.org</a> · Facebook, Instagram, Telegram: artakzp</p><button type="button" class="mo" id="mo" aria-pressed="false"><span lang="uk">Вимкнути анімацію</span><span lang="en">Turn off animation</span></button></div></footer>
 <p id="say" role="status" aria-live="polite"></p>
 <script>
 {
@@ -183,8 +243,77 @@ const G=$('gal'),go=d=>G.scrollBy({left:d*(G.firstElementChild.offsetWidth+16),b
 $('g-prev').addEventListener('click',()=>go(-1));$('g-next').addEventListener('click',()=>go(1));
 G.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowRight'?1:-1)}});
 /* маркер важливого домальовується, коли текст з'являється на екрані */
-if('IntersectionObserver'in window&&!still.matches){const mo=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.remove('pre');mo.unobserve(e.target)}},{rootMargin:'0px 0px -12% 0px'});
+if('IntersectionObserver'in window&&!still.matches&&!matchMedia('print').matches){const mo=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.remove('pre');mo.unobserve(e.target)}},{rootMargin:'0px 0px -12% 0px'});
 for(const m of document.querySelectorAll('mark')){m.classList.add('pre');mo.observe(m)}}
+/* ===== рух, прив'язаний до гортання ===== */
+const q=(s,r=document)=>[...r.querySelectorAll(s)],cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ez=x=>x*x*(3-2*x);
+let off=false;try{off=localStorage.getItem('artak-motion')==='off'}catch{}
+const moving=()=>!still.matches&&!off;
+/* заголовки й цитати розбиваються на слова, окремо для кожної мови */
+const split=el=>{for(const s of q(':scope>[lang]',el)){let i=0;const walk=n=>{for(const c of [...n.childNodes])if(c.nodeType===3){const f=document.createDocumentFragment();for(const p of c.data.split(/(\s+)/))if(/\S/.test(p)){const w=document.createElement('span');w.className='w';w.textContent=p;w.style.setProperty('--i',i++);f.append(w)}else if(p)f.append(p);c.replaceWith(f)}else walk(c)};walk(s)}};
+const heads=q('h1,h2'),quotes=q('blockquote>p'),frames=q('.fr');heads.concat(quotes).forEach(split);
+frames.forEach((f,i)=>f.classList.add(['l','r','u'][i%3]));
+const items=q('.nums .in>ul>li,.facts li,.list li,.serv li,.joint li,.logos li,.hist li,.reach>div');
+for(const e of items){e.classList.add('it');e.style.setProperty('--i',[...e.parentNode.children].indexOf(e)%5)}
+let wait=[...heads,...frames,...items];for(const e of wait)e.classList.add('rv');
+/* числа набігають до свого значення */
+const nums=q('.nums .in>ul strong,.facts strong,.cap53 strong').map(e=>({e,s:e.textContent,n:+e.textContent.replace(/\D/g,''),t:0}));
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+$)/g,' ');
+let run=[];
+/* будинок */
+const H=$('house');for(let i=0;i<54;i++)H.append(document.createElement(i===49?'b':'i'));
+const win=q('i',H),ord=win.map((_,i)=>i).sort((a,b)=>(a*37%53)-(b*37%53));
+/* 786 крапок = 78 600 людей */
+const cv=$('dots'),cx=cv.getContext('2d'),cnt=$('cnt'),big=q('.stage .big')[0],COL={p:'#ff9dc6',y:'#fcd83c',b:'#6ea0f0',w:'#ffffff'};
+const dots='6d0rb7c0rb8b0rb9b0rbaa0rbb90rbc80rbd80rbe70rbf60rbg50rbh40rbi40rbj30rbk20rbl10rbm10rb2y1mb3x1mb4w1mb5v1mb6v1mb7u1mb8t1mp9s1mpar1mpbr1mpcq1mpdp1mpeo1mpfo1mpgn1mphm1mpil1mpjk1mbkk1mblj1mbmi1mbnh1mboh1mb0i2gb1h2gb2g2gb3f2gb4f2gp5e2gp6d2gp7c2gp8b2gp9b2gpaa2gpb92gpc82gpd82gpe72gpf62gpg52gph42gpi42gpj32gpk22gpl12gpm12gpn02gpnz2gboy2gbpx2gbqx2gb0z3bb1y3bp2y3bp3x3bp4w3bp5v3bp6v3bp7u3bp8t3bp9s3bpar3bpbr3bpcq3bpdp3bpeo3bpfo3bpgn3bphm3bpil3bpjk3bpkk3bplj3bpmi3bpnh3bpoh3bppg3bpqf3bbre3bb0i45b1h45p2g45p3f45p4f45p5e45p6d45p7c45p8b45p9b45paa45pb945pc845pd845pe745pf645pg545ph445pi445pj345pk245pl145pm145pn045pnz45poy45ppx45pqx45b0z50b1y50p2y50p3x50p4w50p5v50p6v50p7u50p8t50p9s50par50pbr50pcq50pdp50peo50pfo50pgn50phm50pil50pjk50pkk50plj50pmi50pnh50poh50ppg50pqf50pre50b0i5ub1h5up2g5up3f5up4f5up5e5up6d5up7c5up8b5up9b5upaa5upb95upc85upd85upe75upf65upg55uph45upi45upj35upk25upl15upm15upn05upnz5upoy5uppx5upqx5ub0z6pb1y6pp2y6pp3x6pp4w6pp5v6pp6v6pp7u6pp8t6pp9s6ppar6ppbr6ppcq6ppdp6ppeo6ppfo6ppgn6pphm6ppil6ppjk6ppkk6pplj6ppmi6ppnh6ppoh6pppg6ppqf6ppre6pb0i7jb1h7jp2g7jp3f7jp4f7jp5e7jp6d7jp7c7jp8b7jp9b7jpaa7jpb97jpc87jpd87jpe77jpf67jpg57jph47jpi47jpj37jpk27jpl17jpm17jpn07jpnz7jpoy7jppx7jpqx7jb0z8eb1y8ep2y8ep3x8ep4w8ep5v8ep6v8ep7u8ep8t8ep9s8epar8epbr8epcq8epdp8ebeo8epfo8epgn8ephm8epil8epjk8epkk8eplj8epmi8epnh8epoh8eppg8epqf8epre8eb0i98b1h98p2g98p3f98p4f98p5e98p6d98p7c98p8b98p9b98paa98pb998pc898pd898be798bf698pg598ph498pi498pj398pk298pl198pm198pn098pnz98poy98ppx98pqx98b0za3b1ya3p2ya3p3xa3p4wa3p5va3p6va3p7ua3p8ta3p9sa3para3pbra3pcqa3bdpa3beoa3bfoa3pgna3phma3pila3pjka3pkka3plja3pmia3pnha3poha3ppga3pqfa3prea3b0iaxb1haxp2gaxp3faxp4faxp5eaxp6daxp7caxp8baxp9baxpaaaxpb9axpc8axbd8axbe7axpf6axbg5axph4axpi4axpj3axpk2axpl1axpm1axpn0axpnzaxpoyaxppxaxpqxaxb0zbsb1ybsp2ybsp3xbsp4wbsp5vbsp6vbsp7ubsp8tbsp9sbsparbspbrbspcqbsbdpbspeobsbfobswgnbsphmbspilbspjkbspkkbspljbspmibspnhbspohbsppgbspqfbsprebsb0icmb1hcmp2gcmp3fcmp4fcmp5ecmp6dcmp7ccmp8bcmp9bcmpaacmpb9cmwc8cmwd8cmwe7cmwf6cmwg5cmwh4cmpi4cmpj3cmpk2cmpl1cmpm1cmpn0cmpnzcmpoycmppxcmpqxcmb0zdhb1ydhp2ydhp3xdhp4wdhp5vdhp6vdhp7udhp8tdhp9sdhpardhpbrdhwcqdhwdpdhpeodhwfodhwgndhwhmdhpildhpjkdhpkkdhpljdhpmidhpnhdhpohdhppgdhpqfdhbredhb0iebb1hebb2gebp3febp4febp5eebp6debp7cebp8bebp9bebpaaebpb9ebwc8ebwd8ebpe7ebpf6ebwg5ebwh4ebwi4ebpj3ebpk2ebpl1ebpm1ebpn0ebpnzebpoyebppxebpqxebb0zf6y1yf6p2yf6p3xf6p4wf6p5vf6p6vf6p7uf6p8tf6p9sf6parf6ybrf6ycqf6ydpf6peof6pfof6ygnf6yhmf6pilf6pjkf6pkkf6pljf6pmif6pnhf6pohf6ppgf6pqff6yref6y1hg0y2gg0p3fg0p4fg0p5eg0p6dg0p7cg0p8bg0p9bg0paag0yb9g0yc8g0yd8g0pe7g0pf6g0pg5g0yh4g0yi4g0pj3g0pk2g0pl1g0pm1g0pn0g0pnzg0poyg0ppxg0yqxg0y0zgvy1ygvy2ygvp3xgvp4wgvp5vgvp6vgvp7ugvp8tgvp9sgvyargvpbrgvpcqgvpdpgvpeogvpfogvpgngvphmgvyilgvpjkgvpkkgvpljgvpmigvpnhgvpohgvppggvyqfgvy1hhpy2ghpy3fhpp4fhpp5ehpp6dhpp7chpp8bhpp9bhppaahppb9hppc8hppd8hppe7hppf6hppg5hpph4hppi4hppj3hppk2hppl1hppm1hppn0hppnzhppoyhpppxhpy1yiky2yiky3xikp4wikp5vikp6vikp7uikp8tikp9sikparikpbrikpcqikpdpikpeoikpfoikpgnikphmikpilikpjkikpkkikpljikpmiikpnhikpohikppgiky2gjey3fjey4fjep5ejep6djep7cjep8bjep9bjepaajepb9jepc8jepd8jepe7jepf6jepg5jeph4jepi4jepj3jepk2jepl1jepm1jepn0jepnzjepoyjey2yk9y3xk9y4wk9p5vk9p6vk9p7uk9p8tk9p9sk9park9pbrk9pcqk9pdpk9peok9pfok9pgnk9phmk9pilk9pjkk9pkkk9pljk9pmik9pnhk9pohk9y3fl3y4fl3y5el3p6dl3p7cl3p8bl3p9bl3paal3pb9l3pc8l3pd8l3pe7l3pf6l3pg5l3ph4l3pi4l3pj3l3pk2l3pl1l3pm1l3pn0l3ynzl3y3xlyy4wlyy5vlyp6vlyp7ulyp8tlyp9slyparlypbrlypcqlypdplypeolypfolypgnlyphmlypillypjklypkklypljlypmilyynhlyy4fmsy5emsy6dmsp7cmsp8bmsp9bmspaamspb9mspc8mspd8mspe7mspf6mspg5msph4mspi4mspj3mspk2mspl1mspm1msyn0msy5vnny6vnny7unnp8tnnp9snnparnnpbrnnpcqnnpdpnnpeonnpfonnpgnnnphmnnpilnnpjknnpkknnpljnnyminny6dohy7cohy8bohp9bohpaaohpb9ohpc8ohpd8ohpe7ohpf6ohpg5ohph4ohpi4ohpj3ohpk2ohyl1ohy6vpcy7upcy8tpcy9spcparpcpbrpcpcqpcpdppcpeopcpfopcpgnpcphmpcpilpcyjkpcykkpcy8bq6y9bq6yaaq6yb9q6pc8q6pd8q6pe7q6pf6q6pg5q6ph4q6pi4q6yj3q6y9sr1yarr1ybrr1pcqr1pdpr1peor1pfor1pgnr1yhmr1yilr1yb9rvyc8rvyd8rvye7rvpf6rvyg5rvyh4rvycqsqydpsqyeosqyfosqye7tky'.match(/.{5}/g).map((s,i)=>({x:parseInt(s.slice(0,2),36)/1000,y:parseInt(s.slice(2,4),36)/1000,c:s[4],r:(i*7919%786)/786,k:(i*104729%997)/997}));
+dots.sort((a,b)=>(b.y+b.r*.35)-(a.y+a.r*.35));
+let cw=0,ch=0,tb=[0,0,0,0],sh={},ptr=null,shown=-1;
+const fit=()=>{const g=big.getBoundingClientRect(),v=cv.getBoundingClientRect();tb=[g.left-v.left-8,g.top-v.top-4,g.right-v.left-10,g.bottom-v.top+4];const r=Math.min(devicePixelRatio||1,2);cw=cv.clientWidth;ch=cv.clientHeight;cv.width=cw*r;cv.height=ch*r;cx.setTransform(r,0,0,r,0,0);
+if(cw>=innerHeight){const s=Math.min(ch*.8,cw*.36);sh={s,x:cw*.755-s/2,y:(ch-s*1.07)/2}}else{const t=big.offsetTop+big.offsetHeight+18,s=Math.min((ch-t-22)/1.07,cw*.86);sh={s,x:(cw-s)/2,y:t+(ch-t-22-s*1.07)/2}}};
+const paint=(p,t)=>{cx.clearRect(0,0,cw,ch);let got=0;const N=dots.length,path={p:[],y:[],b:[],w:[]},R=sh.s*.0128;
+dots.forEach((d,i)=>{const a=cl((p-i/N*.62)/.34),e=ez(a);if(a>=1)got++;
+const hx=sh.x+d.x*sh.s,hy=sh.y+d.y*sh.s,sx=(d.r*1.3-.15)*cw,wy=ch*(.5+.34*Math.sin(d.r*7+t*.5+d.k)),sy=wy+(d.k-.5)*ch*.36;
+let x=sx+(hx-sx)*e+Math.sin(a*3.1416)*(d.k-.5)*cw*.3,y=sy+(hy-sy)*e-Math.sin(a*3.1416)*ch*.16,r=R*(a<1?.55+.45*e+.5*Math.sin(a*3.1416):1+.13*Math.sin(t*2.4-d.y*9+d.x*4));
+if(ptr){const dx=x-ptr.x,dy=y-ptr.y,l=Math.hypot(dx,dy),m=sh.s*.2;if(l<m&&l){const f=(1-l/m)**2*m*.55;x+=dx/l*f;y+=dy/l*f}}
+if(a<1&&x>tb[0]&&x<tb[2]&&y>tb[1]&&y<tb[3])r*=.3;path[d.c].push(x,y,r)});
+for(const c in path){cx.fillStyle=COL[c];cx.beginPath();const v=path[c];for(let i=0;i<v.length;i+=3){cx.moveTo(v[i]+v[i+2],v[i+1]);cx.arc(v[i],v[i+1],v[i+2],0,6.2832)}cx.fill()}
+if(got!==shown){shown=got;cnt.textContent=fmt(got*100)+(got===N?'+':'')}};
+const pt=e=>{const b=cv.getBoundingClientRect();ptr={x:e.clientX-b.left,y:e.clientY-b.top}};cv.addEventListener('pointermove',pt);cv.addEventListener('pointerdown',pt);for(const k of['pointerleave','pointerup','pointercancel'])cv.addEventListener(k,e=>{if(k!=='pointerup'||e.pointerType!=='mouse')ptr=null});
+/* дорога з фургоном */
+const road=$('road'),ol=road.parentNode,st=q('li',ol),rp=q(':scope>path',road),van=$('vanicon');let rl=0;
+const lay=()=>{const h=ol.clientHeight;road.setAttribute('viewBox','0 0 76 '+h);let d='M38 14';const n=Math.max(4,Math.round(h/150)),s=(h-28)/n;for(let i=0;i<n;i++){const y=14+i*s,k=i%2?-26:26;d+=`C${38+k} ${y+s*.33} ${38+k} ${y+s*.67} 38 ${y+s}`}for(const p of rp)p.setAttribute('d',d);rl=rp[1].getTotalLength()};
+const drive=p=>{const l=p*rl,a=rp[1].getPointAtLength(l),b=rp[1].getPointAtLength(Math.min(rl,l+2)),o=l+2>rl?rp[1].getPointAtLength(rl-2):a,z=l+2>rl?a:b;rp[1].style.strokeDasharray=l+' '+(rl+9);
+van.setAttribute('transform',`translate(${a.x} ${a.y}) rotate(${Math.atan2(z.y-o.y,z.x-o.x)*57.3-90})`);return a.y};
+/* решта сцен */
+const pin=q('.pin')[0],ns=q('.night')[0],ni=q('.night img')[0],nf=q('.night figure')[0],nc=q('.night .cap')[0],rb=q('.rib p'),hs=q('.hist')[0],gf=q('figure',G),shot=q('.shot')[0],bar=$('bar');
+const sm={};const ease=(k,v)=>sm[k]=k in sm&&Math.abs(v-sm[k])>.0004?sm[k]+(v-sm[k])*.16:v;
+const prog=r=>cl((68-r.top)/(r.height-innerHeight+68));
+const scene=t=>{const vh=innerHeight,y=scrollY,R=e=>e.getBoundingClientRect(),near=r=>r.bottom>-80&&r.top<vh+80;
+/* спершу читаємо розміри, потім змінюємо стилі */
+const go=wait.filter(e=>{const r=R(e);return r.width&&r.top<vh*.88}),a=R(pin),b=R(ns),c=R(ol),h=R(hs),fr=frames.map(R),qr=quotes.map(R),nr=nums.map(o=>o.t?0:R(o.e).top),rr=rb.length?R(q('.rib')[0]):0,gr=R(G),fg=near(gr)?gf.map(R):0,tot=D.scrollHeight-vh;
+bar.style.transform=`scaleX(${cl(y/tot)})`;
+if(go.length){for(const e of go)e.classList.add('go');wait=wait.filter(e=>!e.classList.contains('go'))}
+nums.forEach((o,i)=>{if(!o.t&&nr[i]<vh*.86){o.t=t||1;run.push(o)}});
+run=run.filter(o=>{const k=cl((t-o.t)/1500),v=1-(1-k)**4;o.e.textContent=k<1?o.s.replace(/\d[\d\s]*\d|\d/,fmt(Math.round(o.n*v))):o.s;if(o.n===53)ord.forEach((w,i)=>win[w].classList.toggle('off',i>=o.n*k));return k<1});
+if(near(a))paint(ease('d',prog(a)/.86),t/1000);
+if(near(b)){const p=ease('n',prog(b)),e=ez(cl(p/.55));nf.style.clipPath=`inset(${(1-e)*17}% ${(1-e)*13}% round ${(1-e)*34}px)`;ni.style.transform=`scale(${1.3-.3*e})`;ni.style.objectPosition=`${88-58*p}% 50%`;const s=cl((p-.42)/.25);nc.style.opacity=s;nc.style.transform=`translateY(${(1-ez(s))*70}px)`}
+if(near(c)){const vy=drive(ease('r',cl((vh*.62-c.top)/c.height)));st.forEach(l=>l.classList.toggle('on',l.offsetTop+20<vy))}
+if(near(h))hs.style.setProperty('--hp',ease('h',cl((vh*.72-h.top)/h.height)));
+frames.forEach((f,i)=>{if(near(fr[i]))f.style.setProperty('--py',(((fr[i].top+fr[i].height/2)/vh-.5)*-11).toFixed(2)+'%')});
+quotes.forEach((e,i)=>{if(near(qr[i])){const p=cl((vh*.9-qr[i].top)/(vh*.42));for(const l of e.children){const w=q('.w',l);w.forEach((x,j)=>x.style.opacity=.16+.84*cl(p*(w.length+3)-j,0,1))}}});
+if(rr&&near(rr)){const k=rr.top/vh;rb[0].style.transform=`translate3d(${-6-(1-k)*22}vw,0,0)`;rb[1].style.transform=`translate3d(${-34+(1-k)*22}vw,0,0)`}
+if(fg)gf.forEach((f,i)=>{const k=cl((fg[i].left+fg[i].width/2-gr.left-gr.width/2)/gr.width,-1,1);f.style.transform=`rotateY(${k*-16}deg) scale(${1-Math.abs(k)*.09})`});
+if(y<vh)shot.style.transform=`translate3d(0,${y*.12}px,0)`};
+/* повний статичний вигляд, коли рух вимкнено */
+const rest=()=>{for(const o of nums)o.e.textContent=o.s;run=[];for(const w of win)w.classList.remove('off');for(const e of[nf,ni,nc,shot,hs,...gf,...rb,...frames,...q('.w',document)])for(const k of['transform','opacity','clip-path','object-position','--py','--hp'])e.style.removeProperty(k);q('mark.pre').forEach(m=>m.classList.remove('pre'));paint(1,0);drive(1);bar.style.transform='none'};
+/* картки нахиляються за курсором */
+if(matchMedia('(hover:hover)').matches)for(const e of q('.serv li,.logos li')){e.addEventListener('pointermove',v=>{const r=e.getBoundingClientRect();e.classList.add('tl');e.style.setProperty('--ry',((v.clientX-r.left)/r.width-.5)*24+'deg');e.style.setProperty('--rx',(.5-(v.clientY-r.top)/r.height)*24+'deg')});e.addEventListener('pointerleave',()=>e.classList.remove('tl'))}
+const mode=()=>{const m=moving();D.classList.toggle('anim',m);$('mo').setAttribute('aria-pressed',!m);fit();lay();if(m){if(nums.some(o=>o.n===53&&!o.t))win.forEach(w=>w.classList.add('off'))}else rest()};
+$('mo').addEventListener('click',()=>{off=!off;try{localStorage.setItem('artak-motion',off?'off':'on')}catch{}mode()});
+still.addEventListener?.('change',mode);
+new ResizeObserver(()=>{fit();if(!moving())paint(1,0)}).observe(cv);new ResizeObserver(()=>{lay();if(!moving())drive(1)}).observe(ol);
+mode();document.fonts?.ready.then(()=>{fit();lay();if(!moving())rest()});
+
 /* плавні лінії в кольорах логотипа */
 const NS='http://www.w3.org/2000/svg',P='#f05a9c',Y='#fcd83c',B='#3c6cb4',W='#fff';
 const waves=[...document.querySelectorAll('.wave')].map(s=>{const k=s.dataset.k,cols=s.closest('.nums')?[B,W,Y]:[B,Y,P],n=k==='thin'?1:3,ps=[];
@@ -193,12 +322,11 @@ cols.forEach((c,i)=>{for(let j=0;j<n;j++){const p=document.createElementNS(NS,'p
 const line=(len,mid,amp,ph,t,vert)=>{const n=Math.max(8,Math.round(len/70)),q=[];for(let i=-1;i<=n+1;i++){const x=i/n*len,y=mid+Math.sin(x/ (vert?210:190)+ph-t)*amp+Math.sin(x/430+t*.4)*amp*.45;q.push(vert?[y,x]:[x,y])}
 let d='M'+q[0][0].toFixed(1)+' '+q[0][1].toFixed(1);for(let i=1;i<q.length-1;i++)d+='Q'+q[i][0].toFixed(1)+' '+q[i][1].toFixed(1)+' '+((q[i][0]+q[i+1][0])/2).toFixed(1)+' '+((q[i][1]+q[i+1][1])/2).toFixed(1);return d};
 const size=()=>{for(const w of waves){w.w=w.s.clientWidth;w.h=w.s.clientHeight;w.s.setAttribute('viewBox',`0 0 ${w.w} ${w.h}`)}};
-const draw=t=>{for(const w of waves)if(w.on&&w.w){const v=w.k==='edge'&&w.h>w.w,len=v?w.h:w.w,side=v?w.w:w.h,mid=side/2,amp=side*(w.k==='thin'?.24:.22);
+const draw=t=>{for(const w of waves)if(w.on&&w.w){const v=w.k==='edge'&&w.h>w.w,len=v?w.h:w.w,side=v?w.w:w.h,mid=side/2,amp=side*(w.k==='thin'?.24:.22)*(1+vel*.55);
 for(const[p,ph,a]of w.ps)p.setAttribute('d',line(len,mid,amp*a,ph,t,v));
 if(w.s.f){const d=line(len,mid,amp,2.1,t,v);w.s.f.setAttribute('d',v?d+`L0 ${len+80}L0 -80Z`:d+`L${len+80} ${side+2}L-80 ${side+2}Z`)}}};
-size();draw(0);
-const ro=new ResizeObserver(()=>{size();draw(T)});let T=0,last=0;for(const w of waves)ro.observe(w.s);
+const ro=new ResizeObserver(()=>{size();draw(T)});let T=0,last=0;size();for(const w of waves)ro.observe(w.s);
 const vo=new IntersectionObserver(es=>{for(const e of es)waves.find(w=>w.s===e.target).on=e.isIntersecting},{rootMargin:'60px'});for(const w of waves)vo.observe(w.s);
-const tick=n=>{if(!still.matches&&n-last>30){T+=Math.min(n-last,100)/2600;last=n;draw(T)}requestAnimationFrame(tick)};requestAnimationFrame(tick);
+let vel=0,py=scrollY;const tick=n=>{if(moving()){vel+=(cl(Math.abs(scrollY-py)/45)-vel)*.08;py=scrollY;scene(n);if(n-last>30){T+=Math.min(n-last,100)/2600*(1+vel*2.2);last=n;draw(T)}}requestAnimationFrame(tick)};draw(0);requestAnimationFrame(tick);
 }
 </script></body></html>
