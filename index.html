@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><title>АРТАК. Разом до мрії</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Благодійний фонд «АРТАК. Разом до мрії», Запоріжжя: евакуація, допомога після атак, шелтер «Без меж».">
+<link rel="icon" type="image/png" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-180.png">
+<meta name="theme-color" content="#16264a"><meta property="og:type" content="website"><meta property="og:title" content="АРТАК. Разом до мрії"><meta property="og:description" content="Евакуація з прифронтових громад, допомога після атак і шелтер «Без меж». Запоріжжя.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&display=swap">
+<style>
+:root{color-scheme:light dark;--navy:#16264a;--pink:#f05a9c;--yel:#fcd83c;--blue:#3c6cb4;--mag:#c2256b;
+--bg:#fff;--tint:#fdeff5;--ink:#16264a;--mute:#525a6e;--hot:#c2256b;--rule:#e3dbe2;--mk:#fcd83c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1a34;--tint:#17254a;--ink:#f6f1ee;--mute:#bcc6dc;--hot:#ff8fbd;--rule:#32436d;--mk:#a81f5c}}
+:root[data-theme=dark]{--bg:#0f1a34;--tint:#17254a;--ink:#f6f1ee;--mute:#bcc6dc;--hot:#ff8fbd;--rule:#32436d;--mk:#a81f5c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Golos Text',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans',Ubuntu,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+html:not([data-l=en]) body [lang=en],html[data-l=en] body [lang=uk]{display:none}
+h1,h2,h3,h4,p,ul,ol,figure,blockquote{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-size:clamp(34px,5.2vw,60px);line-height:1.08;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(28px,3.8vw,46px);line-height:1.12;font-weight:800;letter-spacing:-.015em;text-wrap:balance;max-width:22em}
+h3,h4{font-size:20px;line-height:1.25;font-weight:700}
+strong{font-weight:900;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;display:block}
+a{color:inherit}img{display:block;max-width:100%;height:auto}
+button,summary{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:4px}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,18px)}
+section{position:relative;padding-block:clamp(52px,7vw,104px)}
+.tint{background:var(--tint)}
+.deep,.hero,.foot{background:var(--navy);color:#faf7f2;--mute:#cbd3e6;--hot:#fcd83c;--rule:#3b4c78;--mk:#b8235f}
+.src,figcaption,cite{color:var(--mute);font-size:15px;font-style:normal;line-height:1.45}
+/* важливе: маркер, що домальовується */
+mark{color:inherit;background:linear-gradient(var(--mk),var(--mk)) 0 92%/100% .42em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .9s cubic-bezier(.3,.7,.2,1)}
+.deep mark,.hero mark{background-size:100% .5em}
+.free mark,.facts mark{background-size:100% 1.3em;background-position:0 50%;padding:0 .22em;margin:0 -.1em;border-radius:4px;font-weight:600}
+mark.pre{background-size:0 .42em}.free mark.pre,.facts mark.pre{background-size:0 1.3em}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--yel);color:var(--navy);padding:12px}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#faf7f2}
+header .in{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}.brand img{width:44px}.brand b{display:block;font-size:20px;line-height:1.1;font-weight:800}.brand small{font-size:13px;line-height:1.2;color:#cbd3e6;display:block}
+.wide{display:none;gap:4px}.wide a{padding:10px;text-decoration:none;font-size:16px}.wide a:hover{text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:3px;text-underline-offset:6px}
+.lang{display:flex;border:1px solid #5b6c98;border-radius:22px;overflow:hidden;flex:none}.lang button{border:0;background:none;min-width:46px;height:44px;padding:0 8px;font-size:14px;font-weight:600}.lang [aria-pressed=true]{background:#faf7f2;color:var(--navy)}
+.menu summary{list-style:none;width:44px;height:44px;display:grid;place-items:center}.menu summary::-webkit-details-marker{display:none}
+.menu i,.menu i::before,.menu i::after{content:'';display:block;width:24px;height:3px;border-radius:2px;background:#faf7f2;position:relative}.menu i::before{position:absolute;top:-8px}.menu i::after{position:absolute;top:8px}
+.menu nav{position:absolute;left:0;right:0;top:68px;background:var(--navy);padding:8px max(5vw,18px) 20px;display:grid;box-shadow:0 18px 30px #0005}.menu nav a{padding:13px 0;text-decoration:none;font-size:19px;font-weight:600;border-bottom:1px solid #3b4c78}
+.hero{padding:0;display:flex;flex-direction:column-reverse}
+.hero .txt{padding:10px max(5vw,18px) 48px;display:grid;gap:20px}.hero p{max-width:34em;color:#e4e8f2;font-size:18px}.hero .free{font-size:16px}
+.shot{position:relative}.shot img{width:100%;height:min(52vh,92vw);height:min(50svh,92vw);object-fit:cover;object-position:50% 32%}
+.act{display:flex;flex-wrap:wrap;gap:12px}
+.btn{min-height:60px;padding:8px 24px;border-radius:32px;text-decoration:none;display:grid;align-content:center;font-weight:700;border:2px solid transparent;transition:transform .15s}.btn:active{transform:scale(.98)}.btn small{font-size:14px;font-weight:500;line-height:1.2}.btn b{font-size:22px;line-height:1.2;white-space:nowrap}
+.hot{background:var(--yel);color:var(--navy)}.line{border-color:#faf7f2}
+@media(hover:hover){.btn:hover{transform:translateY(-2px)}}
+.wave{display:block;position:absolute;left:0;bottom:0;width:100%;height:110px;pointer-events:none;overflow:hidden}
+.wave[data-k=thin]{position:relative;height:44px;margin-top:22px}
+.wave[data-k=edge]{height:100px;bottom:-1px}
+.nums{background:var(--mag);color:#fff;padding-bottom:150px;--mk:#7d1244}.nums .in{display:grid;gap:36px}.nums .src{color:#fff}
+.big strong{font-size:clamp(68px,17vw,250px);letter-spacing:-.05em}.big p{font-size:clamp(22px,3vw,34px);font-weight:600;line-height:1.25;margin-top:10px}
+.nums ul{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}.nums li strong{font-size:clamp(42px,5.4vw,68px)}.nums li p{margin-top:6px;line-height:1.35;max-width:17em}
+.two{display:grid;gap:36px}.two>div>h2{margin-bottom:28px}.two.top{margin-top:32px}
+figure img{width:100%;border-radius:14px}figcaption{margin-top:10px}
+.facts{display:grid;gap:22px;margin-bottom:22px}.facts li{display:grid;gap:4px;align-items:center}.facts strong,.cap53 strong{color:var(--hot);font-size:clamp(38px,4.6vw,56px)}
+.steps{display:grid;gap:24px;margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.steps p,.list p,.joint p{color:var(--mute);margin-top:4px}
+.duo{display:grid;gap:24px;margin-top:44px}.duo img{aspect-ratio:3/2;object-fit:cover}
+.list li{padding:16px 0;border-top:1px solid var(--rule)}.list li:last-child{border-bottom:1px solid var(--rule)}.list+.src{margin-top:18px}
+.deep{padding-bottom:170px}
+.cap53{align-self:center}.cap53 strong{font-size:clamp(100px,15vw,190px)}.cap53 p{font-size:20px}.cap53 .src{font-size:15px}
+.serv{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}.serv li{background:var(--tint);border-radius:14px;padding:18px 20px;font-weight:600;font-size:18px;line-height:1.3}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:36px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}.gal figure{flex:0 0 min(84%,540px);scroll-snap-align:start}.gal img{aspect-ratio:4/3;object-fit:cover}
+.gb{display:flex;gap:10px;margin-top:14px}.gb button,.copy{min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid currentColor;background:none;font-size:15px;font-weight:600}
+.quotes{display:grid;gap:40px;margin-top:36px}blockquote>p{font-size:clamp(26px,3.4vw,40px);line-height:1.22;font-weight:700;text-wrap:balance}blockquote footer{margin-top:16px;max-width:34em}cite{display:block;margin-top:6px}
+.joint{display:grid;gap:24px;margin-top:34px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.logos{display:grid;gap:12px;margin-top:40px;grid-template-columns:repeat(2,minmax(0,1fr))}.logos img{width:100%;border-radius:12px;background:#fff}
+.hist li{padding:0 0 24px 26px;border-left:3px solid var(--pink);position:relative}.hist li::before{content:'';position:absolute;left:-9px;top:5px;width:15px;height:15px;border-radius:50%;background:var(--yel);border:3px solid var(--pink);box-sizing:border-box}.hist li:last-child{padding-bottom:0}.hist b{color:var(--hot);font-size:19px}
+.award{display:grid;gap:14px}.award img{width:100%;border-radius:14px}
+.end h3{margin-bottom:14px}.reach{display:grid;gap:22px;align-content:start}.reach>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center}.reach small{grid-column:1/-1;color:var(--mute);font-size:15px}.reach a,.reach span:not([lang]){font-size:21px;font-weight:700;text-decoration:none;overflow-wrap:anywhere;padding-block:8px}.reach .mail{font-size:clamp(23px,3.4vw,38px);line-height:1.15;color:var(--yel)}
+.foot{border-top:1px solid #3b4c78;padding-block:28px;font-size:15px;color:#cbd3e6}.foot .in{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}.foot a{display:inline-block;padding-block:6px}
+#say{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--yel);color:#16264a;padding:12px 20px;border-radius:24px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90vw}#say.on{opacity:1}
+@media(min-width:600px){.logos{grid-template-columns:repeat(5,minmax(0,1fr))}.duo{grid-template-columns:1fr 1fr}.quotes{grid-template-columns:1fr 1fr}.award{grid-template-columns:1fr 1fr}.award p{grid-column:1/-1}.facts li{grid-template-columns:clamp(168px,19vw,244px) minmax(0,1fr);gap:18px}}
+@media(max-width:440px){html[data-l=en] .brand small{display:none}}
+@media(min-width:900px){.two{grid-template-columns:1fr 1fr;gap:64px;align-items:center}.two.top{align-items:start}.flip{grid-template-columns:.8fr 1fr}
+.wide{display:flex}.menu{display:none}#about .two{grid-template-columns:1.25fr 1fr}.award{grid-template-columns:1fr}.hist li{padding-bottom:46px}.gal figure{flex-basis:min(44%,520px)}
+.hero{display:grid;grid-template-columns:46fr 54fr;height:clamp(560px,calc(100vh - 68px),820px)}.hero .txt{order:1;align-content:center;gap:26px;padding:32px 24px 32px max(5vw,calc((100vw - 1240px)/2 + 5vw))}.shot{order:2;height:100%}.shot img{height:100%;object-position:50% 40%}
+.wave[data-k=edge]{height:100%;width:170px;bottom:0;left:-1px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.wave,.menu,.lang,.copy,.gb{display:none}}
+</style></head><body>
+
+<a class="skip" href="#main"><span lang="uk">До змісту</span><span lang="en">Skip to content</span></a>
+<header><div class="in">
+<a class="brand" href="#top"><img src="img/logo.webp" width="318" height="340" alt=""><span><b><span lang="uk">АРТАК</span><span lang="en">ARTAK</span></b><small><span lang="uk">Разом до мрії</span><span lang="en">Together We Reach the Dreams</span></small></span></a>
+<nav class="wide" aria-label="Menu"><a href="#evacuation"><span lang="uk">Евакуація</span><span lang="en">Evacuation</span></a><a href="#shelter"><span lang="uk">Шелтер</span><span lang="en">Shelter</span></a><a href="#stories"><span lang="uk">Історії</span><span lang="en">Stories</span></a><a href="#partners"><span lang="uk">Партнери</span><span lang="en">Partners</span></a><a href="#about"><span lang="uk">Про нас</span><span lang="en">About</span></a></nav>
+<div class="lang" role="group" aria-label="Мова / Language"><button type="button" id="l-uk" aria-pressed="true">УКР</button><button type="button" id="l-en" aria-pressed="false">ENG</button></div>
+<details class="menu" id="menu"><summary aria-label="Меню / Menu"><i></i></summary><nav><a href="#evacuation"><span lang="uk">Евакуація</span><span lang="en">Evacuation</span></a><a href="#shelter"><span lang="uk">Шелтер</span><span lang="en">Shelter</span></a><a href="#stories"><span lang="uk">Історії</span><span lang="en">Stories</span></a><a href="#partners"><span lang="uk">Партнери</span><span lang="en">Partners</span></a><a href="#about"><span lang="uk">Про нас</span><span lang="en">About</span></a><a href="#contact"><span lang="uk">Контакти</span><span lang="en">Contacts</span></a></nav></details>
+</div></header>
+<main id="main">
+<section class="hero" id="top">
+<div class="txt"><h1><span lang="uk">Вивозимо в безпеку <mark>тих, хто не виїде сам</mark></span><span lang="en">We bring to safety <mark>those who cannot leave on their own</mark></span></h1>
+<p><span lang="uk">Благодійний фонд із Запоріжжя. Евакуація з прифронтових громад, допомога після атак і шелтер для маломобільних людей.</span><span lang="en">A charity from Zaporizhzhia. Evacuation from front-line communities, help after attacks and a shelter for people with limited mobility.</span></p>
+<div class="act"><a class="btn hot" href="tel:0800335037"><small><span lang="uk">Потрібна евакуація</span><span lang="en">Need evacuation</span></small><b>0 800 335 037</b></a><a class="btn line" href="#contact"><span lang="uk">Стати партнером</span><span lang="en">Become a partner</span></a></div>
+<p class="free"><span lang="uk">Евакуація <mark>безкоштовна</mark> для людей. Лінія працює в межах України.</span><span lang="en">Evacuation is <mark>free of charge</mark>. The hotline works within Ukraine.</span></p></div>
+<div class="shot"><img src="img/hero-640.webp" srcset="img/hero-640.webp 640w, img/hero-1100.webp 1100w, img/hero-1600.webp 1600w" sizes="(min-width:900px) 54vw, 100vw" width="1600" height="1429" alt="Чоловік тримає за руку літнього мешканця шелтеру, вони сидять на ліжках біля вікна" fetchpriority=high><svg class="wave" data-k="edge" aria-hidden="true"></svg></div>
+</section>
+<section class="nums"><div class="in">
+<div class="big"><strong>78 600+</strong><p><span lang="uk">людей <mark>евакуйовано з 2022 року</mark></span><span lang="en">people <mark>evacuated since 2022</mark></span></p></div>
+<ul><li><strong>~91 500</strong><p><span lang="uk">отримали гуманітарну допомогу</span><span lang="en">received humanitarian aid</span></p></li><li><strong>5 380+</strong><p><span lang="uk">супроводів до лікарень і держустанов</span><span lang="en">escorted trips to hospitals and public services</span></p></li><li><strong>40</strong><p><span lang="uk">осіб у команді</span><span lang="en">people on the team</span></p></li></ul>
+<p class="src"><span lang="uk">Дані фонду, ar-tak.org</span><span lang="en">Foundation data, ar-tak.org</span></p></div><svg class="wave" data-k="big" aria-hidden="true"></svg></section>
+<section><div class="in two">
+<div><h2><span lang="uk">Запоріжжя: евакуація триває</span><span lang="en">Zaporizhzhia: evacuation continues</span></h2>
+<ul class="facts"><li><strong>11</strong><p><span lang="uk">населених пунктів додано до <mark>обов’язкової евакуації</mark> 14 грудня 2026</span><span lang="en">settlements added to <mark>mandatory evacuation</mark> on 14 December 2026</span></p></li>
+<li><strong>1 500</strong><p><span lang="uk">мешканців трьох громад Запорізького району мають виїхати</span><span lang="en">residents of three communities in Zaporizhzhia district are to be evacuated</span></p></li>
+<li><strong>13 000+</strong><p><span lang="uk">евакуйованих прийняв у 2026 році один транзитний центр у Запоріжжі</span><span lang="en">evacuees supported by one transit centre in Zaporizhzhia in 2026</span></p></li></ul>
+<p class="src"><span lang="uk">Джерела: Запорізька ОВА, Укрінформ, грудень 2026; УКГС ООН (OCHA), 14.12.2026</span><span lang="en">Sources: Zaporizhzhia Regional Military Administration, Ukrinform, December 2026; UN OCHA, 14 Dec 2026</span></p></div>
+<figure><img src="img/queue-640.webp" srcset="img/queue-640.webp 640w, img/queue-1100.webp 1100w, img/queue-1600.webp 1600w" sizes="(min-width:900px) 46vw, 92vw" width="1600" height="663" alt="Люди з речами чекають на посадку в автобуси" loading=lazy decoding=async><figcaption><span lang="uk">Посадка в автобуси, Запоріжжя, серпень 2022</span><span lang="en">Boarding buses, Zaporizhzhia, August 2022</span></figcaption></figure>
+</div></section>
+<section class="tint" id="evacuation"><div class="in">
+<h2><span lang="uk">Від дзвінка до безпечного місця</span><span lang="en">From a call to a safe place</span></h2><svg class="wave" data-k="thin" aria-hidden="true"></svg>
+<ol class="steps"><li><h3><span lang="uk">Заявка</span><span lang="en">Request</span></h3><p><span lang="uk">Дзвінок на гарячу лінію або повідомлення в Telegram.</span><span lang="en">A call to the hotline or a Telegram message.</span></p></li><li><h3><span lang="uk">Виїзд</span><span lang="en">Departure</span></h3><p><span lang="uk">Забираємо з прифронтових міст і сіл, допомагаємо зібратися й сісти в авто.</span><span lang="en">We pick people up in front-line towns and villages and help them pack and board.</span></p></li><li><h3><span lang="uk">Прихисток</span><span lang="en">Shelter</span></h3><p><span lang="uk">Тимчасове житло у шелтері «Без меж» у Запоріжжі.</span><span lang="en">A temporary stay at our “Without Limits” shelter in Zaporizhzhia.</span></p></li><li><h3><span lang="uk">Далі в безпеку</span><span lang="en">Onward to safety</span></h3><p><span lang="uk">Дорога до безпечних місць в Україні та Європі.</span><span lang="en">Travel to safe places in Ukraine and Europe.</span></p></li></ol>
+<div class="duo"><figure><img src="img/van-640.webp" srcset="img/van-640.webp 640w, img/van-1100.webp 1100w" sizes="(min-width:900px) 46vw, 92vw" width="1100" height="825" alt="Волонтер допомагає людині сісти в евакуаційному автомобілі" loading=lazy decoding=async><figcaption><span lang="uk">Посадка в автомобіль, травень 2023</span><span lang="en">Boarding a vehicle, May 2023</span></figcaption></figure><figure><img src="img/night-640.webp" srcset="img/night-640.webp 640w, img/night-1100.webp 1100w" sizes="(min-width:900px) 46vw, 92vw" width="1100" height="720" alt="Команда фонду біля евакуаційних автомобілів уночі" loading=lazy decoding=async><figcaption><span lang="uk">Нічна евакуація, квітень 2024</span><span lang="en">Night evacuation, April 2024</span></figcaption></figure></div>
+</div></section>
+<section><div class="in two flip">
+<figure><img src="img/walk-640.webp" srcset="img/walk-640.webp 640w, img/walk-1000.webp 1000w" sizes="(min-width:900px) 40vw, 92vw" width="1000" height="1250" alt="Волонтер фонду везе літню жінку на кріслі колісному" loading=lazy decoding=async><figcaption><span lang="uk">Супровід, липень 2024</span><span lang="en">On the way, July 2024</span></figcaption></figure>
+<div><h2><span lang="uk">Насамперед ті, кому <mark>найважче виїхати</mark></span><span lang="en">First, those who find it <mark>hardest to leave</mark></span></h2><ul class="list"><li><h3><span lang="uk">Маломобільні люди</span><span lang="en">People with limited mobility</span></h3><p><span lang="uk">зокрема лежачі, з повним циклом допомоги</span><span lang="en">including bedridden people, with full-cycle support</span></p></li><li><h3><span lang="uk">Люди з інвалідністю</span><span lang="en">People with disabilities</span></h3><p><span lang="uk">супровід на кожному етапі виїзду</span><span lang="en">support at every stage of the journey</span></p></li><li><h3><span lang="uk">Літні люди</span><span lang="en">Older people</span></h3><p><span lang="uk">пріоритет під час евакуації</span><span lang="en">priority during evacuation</span></p></li><li><h3><span lang="uk">Родини з дітьми</span><span lang="en">Families with children</span></h3><p><span lang="uk">пріоритет для жінок із дітьми</span><span lang="en">priority for women with children</span></p></li></ul></div>
+</div></section>
+<section class="deep"><div class="in two">
+<div><h2><span lang="uk">Після удару <mark>працюємо на місці</mark></span><span lang="en">After an attack, <mark>we work on site</mark></span></h2><ul class="list"><li><h3><span lang="uk">Домедична допомога</span><span lang="en">First aid</span></h3><p><span lang="uk">постраждалим одразу на місці</span><span lang="en">for the injured, on the spot</span></p></li><li><h3><span lang="uk">Оцінка потреб</span><span lang="en">Needs assessment</span></h3><p><span lang="uk">з’ясовуємо, що потрібно людям зараз</span><span lang="en">finding out what people need right now</span></p></li><li><h3><span lang="uk">Евакуація та розселення</span><span lang="en">Evacuation and housing</span></h3><p><span lang="uk">координуємо виїзд і тимчасове житло</span><span lang="en">coordinating departure and temporary housing</span></p></li></ul>
+<p class="src"><span lang="uk">Фонд входить до міської дорожньої карти евакуації після обстрілів.</span><span lang="en">The foundation is part of the city’s post-attack evacuation plan.</span></p></div>
+<figure><img src="img/seat-640.webp" srcset="img/seat-640.webp 640w, img/seat-1100.webp 1100w" sizes="(min-width:900px) 46vw, 92vw" width="1100" height="860" alt="Волонтер допомагає людині пересісти з крісла колісного в автомобіль" loading=lazy decoding=async><figcaption><span lang="uk">Волонтери фонду, травень 2023</span><span lang="en">Our volunteers, May 2023</span></figcaption></figure>
+</div><svg class="wave" data-k="big" aria-hidden="true"></svg></section>
+<section id="shelter"><div class="in">
+<h2><span lang="uk">Шелтер «Без меж»: <mark>відкритий 24/7</mark></span><span lang="en">“Without Limits” shelter: <mark>open 24/7</mark></span></h2>
+<div class="two top"><div class="cap53"><strong>53</strong><p><span lang="uk">місця після оновлення у 2025 році</span><span lang="en">places after the 2025 renovation</span></p><p class="src"><span lang="uk">УНН, жовтень 2025</span><span lang="en">UNN, October 2025</span></p></div>
+<ul class="serv"><li><span lang="uk">Проживання</span><span lang="en">Accommodation</span></li><li><span lang="uk">Триразове безкоштовне харчування</span><span lang="en">Three free meals a day</span></li><li><span lang="uk">Соціальна підтримка</span><span lang="en">Social support</span></li><li><span lang="uk">Медична підтримка</span><span lang="en">Medical support</span></li><li><span lang="uk">Психологічна підтримка</span><span lang="en">Psychological support</span></li><li><span lang="uk">Пандуси, поручні, безбар’єрний простір</span><span lang="en">Ramps, handrails, step-free space</span></li></ul></div>
+<div class="gal" id="gal" tabindex="0" role="region" aria-label="Фото шелтеру / Shelter photos">
+<figure><img src="img/domino-640.webp" srcset="img/domino-640.webp 640w, img/domino-1100.webp 1100w" sizes="(min-width:900px) 40vw, 84vw" width="1100" height="825" alt="Мешканці шелтеру грають у доміно за столом" loading=lazy decoding=async><figcaption><span lang="uk">Дозвілля мешканців, травень 2024</span><span lang="en">Residents at leisure, May 2024</span></figcaption></figure>
+<figure><img src="img/room-640.webp" srcset="img/room-640.webp 640w, img/room-1100.webp 1100w" sizes="(min-width:900px) 40vw, 84vw" width="1100" height="825" alt="Люди за спільним столом у світлій кімнаті, на передньому плані чоловік на кріслі колісному" loading=lazy decoding=async><figcaption><span lang="uk">Спільна кімната, квітень 2024</span><span lang="en">The common room, April 2024</span></figcaption></figure>
+<figure><img src="img/boxes-640.webp" srcset="img/boxes-640.webp 640w, img/boxes-1100.webp 1100w" sizes="(min-width:900px) 40vw, 84vw" width="1100" height="825" alt="Дівчина несе картонну коробку, поруч складено інші коробки" loading=lazy decoding=async><figcaption><span lang="uk">Коробки з допомогою, квітень 2024</span><span lang="en">Aid boxes, April 2024</span></figcaption></figure>
+</div><div class="gb"><button type="button" id="g-prev"><span lang="uk">Назад</span><span lang="en">Previous</span></button><button type="button" id="g-next"><span lang="uk">Далі</span><span lang="en">Next</span></button></div>
+</div></section>
+<section class="tint" id="stories"><div class="in">
+<h2><span lang="uk">За кожною цифрою стоїть чийсь дім</span><span lang="en">Behind every number is someone’s home</span></h2>
+<div class="quotes"><blockquote><p><span lang="uk">«Дім є дім. <mark>Яким би він не був</mark>»</span><span lang="en">“Home is home. <mark>Whatever it is like</mark>.”</span></p><footer><span lang="uk">Наталія з чоловіком три роки жила під обстрілами у Степногірську. Волонтери допомогли їм виїхати, а шелтер дав прихисток.</span><span lang="en">Natalia and her husband lived under shelling in Stepnohirsk for three years. Our volunteers helped them leave; the shelter took them in.</span><cite><span lang="uk">Відбудова. Запоріжжя, січень 2025</span><span lang="en">Vidbudova. Zaporizhzhia, January 2025</span></cite></footer></blockquote>
+<blockquote><p><span lang="uk">«Завдяки вам моя дитина виїхала і <mark>тепер у безпеці</mark>»</span><span lang="en">“Thanks to you, my child got out and <mark>is now safe</mark>.”</span></p><footer><span lang="uk">Із відгуку на сайті фонду</span><span lang="en">From a message on the foundation’s website</span><cite>ar-tak.org</cite></footer></blockquote></div>
+</div></section>
+<section id="partners"><div class="in">
+<h2><span lang="uk">Працюємо <mark>разом із партнерами</mark></span><span lang="en">We work <mark>together with partners</mark></span></h2>
+<ul class="joint"><li><h3><span lang="uk">Схід SOS</span><span lang="en">Vostok SOS</span></h3><p><span lang="uk">відкрили шелтер разом із нами</span><span lang="en">opened the shelter with us</span></p></li><li><h3><span lang="uk">Проліска</span><span lang="en">Proliska</span></h3><p><span lang="uk">відремонтувала друге крило шелтеру</span><span lang="en">renovated the shelter’s second wing</span></p></li><li><h3><span lang="uk">World Central Kitchen</span><span lang="en">World Central Kitchen</span></h3><p><span lang="uk">підтримала кухню шелтеру</span><span lang="en">supported the shelter kitchen</span></p></li><li><h3><span lang="uk">Auchan</span><span lang="en">Auchan</span></h3><p><span lang="uk">харчування для 212 людей у 2026 році</span><span lang="en">meals for 212 people in 2026</span></p></li></ul>
+<ul class="logos"><li><img src="img/p1.webp" width="420" height="240" alt="International Rescue Committee" loading="lazy" decoding="async"></li><li><img src="img/p3.webp" width="420" height="240" alt="Action Against Hunger" loading="lazy" decoding="async"></li><li><img src="img/p4.webp" width="420" height="240" alt="Гуманітарна місія «Проліска»" loading="lazy" decoding="async"></li><li><img src="img/p5.webp" width="420" height="240" alt="Право на захист" loading="lazy" decoding="async"></li><li><img src="img/p6.webp" width="420" height="240" alt="fhi360" loading="lazy" decoding="async"></li><li><img src="img/p7.webp" width="420" height="240" alt="Operation Change" loading="lazy" decoding="async"></li><li><img src="img/p2.webp" width="420" height="240" alt="Bader Philanthropies" loading="lazy" decoding="async"></li><li><img src="img/p8.webp" width="420" height="240" alt="TROC AIMA" loading="lazy" decoding="async"></li><li><img src="img/p9.webp" width="420" height="240" alt="STEP IN" loading="lazy" decoding="async"></li><li><img src="img/p10.webp" width="420" height="240" alt="Pomoc Humanitarna" loading="lazy" decoding="async"></li></ul>
+</div></section>
+<section class="tint" id="about"><div class="in">
+<h2><span lang="uk">Наша мета: дарувати людям <mark>надію на майбутнє</mark></span><span lang="en">Our goal: to give people <mark>hope for the future</mark></span></h2>
+<div class="two top"><ol class="hist"><li><b><span lang="uk">Березень 2022</span><span lang="en">March 2022</span></b><p><span lang="uk">«Центр допомоги врятованим» разом із міською радою Запоріжжя</span><span lang="en">An aid centre for evacuees, set up with the Zaporizhzhia City Council</span></p></li><li><b><span lang="uk">Вересень 2022</span><span lang="en">September 2022</span></b><p><span lang="uk">Офіційна реєстрація фонду</span><span lang="en">The foundation is officially registered</span></p></li><li><b><span lang="uk">Березень 2024</span><span lang="en">March 2024</span></b><p><span lang="uk">Відкриття шелтеру «Без меж»</span><span lang="en">The “Without Limits” shelter opens</span></p></li><li><b><span lang="uk">Квітень 2025</span><span lang="en">April 2025</span></b><p><span lang="uk">Засновників нагороджено медалями «За особистий внесок у розвиток міста Запоріжжя»</span><span lang="en">The founders receive city medals for their contribution to Zaporizhzhia</span></p></li><li><b><span lang="uk">Жовтень 2025</span><span lang="en">October 2025</span></b><p><span lang="uk">Відкрито оновлений шелтер</span><span lang="en">The renovated shelter opens</span></p></li></ol>
+<div class="award"><img src="img/medal-640.webp" srcset="img/medal-640.webp 640w, img/medal-1100.webp 1100w" sizes="(min-width:900px) 46vw, 92vw" width="1100" height="733" alt="Чоловік із медаллю та жінка на сцені, позаду логотип АРТАК на тлі прапора України" loading=lazy decoding=async><img src="img/award-640.webp" srcset="img/award-640.webp 640w, img/award-1100.webp 1100w" sizes="(min-width:900px) 46vw, 92vw" width="1100" height="733" alt="Дві жінки на сцені, одна тримає медаль, позаду логотип АРТАК" loading=lazy decoding=async>
+<p class="src"><span lang="uk">Третя річниця фонду, квітень 2025. Фото: Запорізька міська рада,</span><span lang="en">The foundation’s third anniversary, April 2025. Photo: Zaporizhzhia City Council,</span> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></div></div>
+</div></section>
+<section class="deep end" id="contact"><div class="in">
+<h2><span lang="uk">Станьте партнером <mark>безпечної дороги</mark></span><span lang="en">Partner with us on <mark>the road to safety</mark></span></h2>
+<div class="two top"><div><h3><span lang="uk">Що можна підтримати</span><span lang="en">What you can support</span></h3><ul class="list"><li><h4><span lang="uk">Евакуація</span><span lang="en">Evacuation</span></h4><p><span lang="uk">спеціальний транспорт, пальне, ремонт</span><span lang="en">adapted vehicles, fuel, repairs</span></p></li><li><h4><span lang="uk">Шелтер «Без меж»</span><span lang="en">“Without Limits” shelter</span></h4><p><span lang="uk">харчування, догляд, робота фахівців</span><span lang="en">meals, care, specialist staff</span></p></li><li><h4><span lang="uk">Швидке реагування</span><span lang="en">Rapid response</span></h4><p><span lang="uk">спорядження та засоби домедичної допомоги</span><span lang="en">equipment and first-aid supplies</span></p></li></ul></div>
+<div class="reach"><div><small><span lang="uk">Партнерам і донорам</span><span lang="en">Partners and donors</span></small><a class="mail" href="mailto:office@ar-tak.org">office@ar-tak.org</a><button type="button" class="copy" id="c-mail" data-c="office@ar-tak.org"><span lang="uk">Копіювати</span><span lang="en">Copy</span></button></div>
+<div><small><span lang="uk">Телефон</span><span lang="en">Phone</span></small><a href="tel:+380507520296">+380 50 752 02 96</a><button type="button" class="copy" id="c-tel" data-c="+380507520296"><span lang="uk">Копіювати</span><span lang="en">Copy</span></button></div>
+<div><small><span lang="uk">Гаряча лінія, в межах України</span><span lang="en">Hotline, within Ukraine</span></small><a href="tel:0800335037">0 800 335 037</a><button type="button" class="copy" id="c-hot" data-c="0800335037"><span lang="uk">Копіювати</span><span lang="en">Copy</span></button></div>
+<div><small><span lang="uk">Адреса</span><span lang="en">Address</span></small><span><span lang="uk">вул. Поштова, 55, Запоріжжя</span><span lang="en">55 Poshtova St, Zaporizhzhia, Ukraine</span></span></div></div></div>
+</div><svg class="wave" data-k="big" aria-hidden="true"></svg></section>
+</main>
+<footer class="foot"><div class="in"><p><span lang="uk">Благодійна організація «Благодійний фонд «АРТАК Разом до мрії»</span><span lang="en">ARTAK Together We Reach the Dreams, charitable foundation</span><br><span lang="uk">ЄДРПОУ</span><span lang="en">Registration code</span> 44756830</p>
+<p><a href="https://ar-tak.org">ar-tak.org</a> · Facebook, Instagram, Telegram: artakzp</p></div></footer>
+<p id="say" role="status" aria-live="polite"></p>
+<script>
+{
+const D=document.documentElement,$=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)');
+/* мова: вибір відвідувача, інакше мова пристрою */
+const setL=(l,save)=>{D.dataset.l=l;D.lang=l;for(const k of['uk','en'])$('l-'+k).setAttribute('aria-pressed',k===l);if(save)try{localStorage.setItem('artak-lang',l)}catch{}};
+let L;try{L=localStorage.getItem('artak-lang')}catch{}
+setL(L==='en'||L==='uk'?L:/^(uk|ru|be)/i.test(navigator.language||'uk')?'uk':'en');
+for(const k of['uk','en'])$('l-'+k).addEventListener('click',()=>setL(k,1));
+$('menu').addEventListener('click',e=>{if(e.target.closest('a'))$('menu').open=false});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('menu').open=false});
+document.addEventListener('click',e=>{if(!e.target.closest('#menu'))$('menu').open=false});
+/* копіювання контактів */
+let tm;const say=m=>{const s=$('say');s.textContent=m;s.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>s.classList.remove('on'),1800)};
+for(const b of document.querySelectorAll('.copy'))b.addEventListener('click',async()=>{const en=D.lang==='en';try{await navigator.clipboard.writeText(b.dataset.c);say(en?'Copied':'Скопійовано')}catch{say(b.dataset.c)}});
+/* галерея */
+const G=$('gal'),go=d=>G.scrollBy({left:d*(G.firstElementChild.offsetWidth+16),behavior:still.matches?'auto':'smooth'});
+$('g-prev').addEventListener('click',()=>go(-1));$('g-next').addEventListener('click',()=>go(1));
+G.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowRight'?1:-1)}});
+/* маркер важливого домальовується, коли текст з'являється на екрані */
+if('IntersectionObserver'in window&&!still.matches){const mo=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.remove('pre');mo.unobserve(e.target)}},{rootMargin:'0px 0px -12% 0px'});
+for(const m of document.querySelectorAll('mark')){m.classList.add('pre');mo.observe(m)}}
+/* плавні лінії в кольорах логотипа */
+const NS='http://www.w3.org/2000/svg',P='#f05a9c',Y='#fcd83c',B='#3c6cb4',W='#fff';
+const waves=[...document.querySelectorAll('.wave')].map(s=>{const k=s.dataset.k,cols=s.closest('.nums')?[B,W,Y]:[B,Y,P],n=k==='thin'?1:3,ps=[];
+if(k==='edge'){const f=document.createElementNS(NS,'path');f.setAttribute('fill','#16264a');s.append(f);s.f=f}
+cols.forEach((c,i)=>{for(let j=0;j<n;j++){const p=document.createElementNS(NS,'path');p.setAttribute('fill','none');p.setAttribute('stroke',c);p.setAttribute('stroke-width',j?1.4:k==='thin'?4:5);p.setAttribute('stroke-opacity',j?.6-.15*j:1);p.setAttribute('stroke-linecap','round');s.append(p);ps.push([p,i*2.1+j*.34,1-.17*j])}});return{s,k,ps,on:true}});
+const line=(len,mid,amp,ph,t,vert)=>{const n=Math.max(8,Math.round(len/70)),q=[];for(let i=-1;i<=n+1;i++){const x=i/n*len,y=mid+Math.sin(x/ (vert?210:190)+ph-t)*amp+Math.sin(x/430+t*.4)*amp*.45;q.push(vert?[y,x]:[x,y])}
+let d='M'+q[0][0].toFixed(1)+' '+q[0][1].toFixed(1);for(let i=1;i<q.length-1;i++)d+='Q'+q[i][0].toFixed(1)+' '+q[i][1].toFixed(1)+' '+((q[i][0]+q[i+1][0])/2).toFixed(1)+' '+((q[i][1]+q[i+1][1])/2).toFixed(1);return d};
+const size=()=>{for(const w of waves){w.w=w.s.clientWidth;w.h=w.s.clientHeight;w.s.setAttribute('viewBox',`0 0 ${w.w} ${w.h}`)}};
+const draw=t=>{for(const w of waves)if(w.on&&w.w){const v=w.k==='edge'&&w.h>w.w,len=v?w.h:w.w,side=v?w.w:w.h,mid=side/2,amp=side*(w.k==='thin'?.24:.22);
+for(const[p,ph,a]of w.ps)p.setAttribute('d',line(len,mid,amp*a,ph,t,v));
+if(w.s.f){const d=line(len,mid,amp,2.1,t,v);w.s.f.setAttribute('d',v?d+`L0 ${len+80}L0 -80Z`:d+`L${len+80} ${side+2}L-80 ${side+2}Z`)}}};
+size();draw(0);
+const ro=new ResizeObserver(()=>{size();draw(T)});let T=0,last=0;for(const w of waves)ro.observe(w.s);
+const vo=new IntersectionObserver(es=>{for(const e of es)waves.find(w=>w.s===e.target).on=e.isIntersecting},{rootMargin:'60px'});for(const w of waves)vo.observe(w.s);
+const tick=n=>{if(!still.matches&&n-last>30){T+=Math.min(n-last,100)/2600;last=n;draw(T)}requestAnimationFrame(tick)};requestAnimationFrame(tick);
+}
+</script></body></html>
